@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EXPLORA - World Discovery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <div id="cursor" aria-hidden="true"></div>
+  <div id="cursor-ring" aria-hidden="true"></div>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <nav class="site-nav" aria-label="Primary navigation">
+    <a class="nav-logo" href="#hero" aria-label="EXPLORA home">EXPLORA</a>
+    <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links" id="nav-links">
+      <a href="#features">Features</a>
+      <a href="#map">Live Map</a>
+      <a href="#leaderboard">Leaderboard</a>
+      <a href="#stack">Tech</a>
+    </div>
+    <a class="nav-cta" href="#download">Download</a>
+  </nav>
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="globe-container">
+        <canvas id="globe-canvas" aria-label="Animated digital globe"></canvas>
+      </div>
+
+      <div class="hero-content reveal">
+        <div class="live-badge"><span class="live-dot"></span>REAL-WORLD DISCOVERY GAME</div>
+        <h1>Reveal the world by moving through it.</h1>
+        <p>EXPLORA turns every route into territory, progress, quests, and live city-scale discovery.</p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="#download">Start Exploring</a>
+          <a class="btn-ghost" href="#map">View Live Map</a>
+        </div>
+      </div>
+
+      <div class="dashboard-card reveal">
+        <div class="card-title">WORLD DISCOVERY<br>DASHBOARD</div>
+        <div class="stat-row">
+          <div>
+            <div class="stat-label">Global Explored:</div>
+            <div class="stat-value" id="pct-global">24.7%</div>
+          </div>
+          <div class="ring-wrap">
+            <svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="22" fill="none" stroke="rgba(0,245,212,.15)" stroke-width="5"/><circle cx="28" cy="28" r="22" fill="none" stroke="url(#g1)" stroke-width="5" stroke-linecap="round" stroke-dasharray="138.2" stroke-dashoffset="104.1" transform="rotate(-90 28 28)"/><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#00f5d4"/><stop offset="100%" stop-color="#0066ff"/></linearGradient></defs></svg>
+            <div class="ring-text">24.7%</div>
+          </div>
+        </div>
+        <div class="stat-row">
+          <div>
+            <div class="stat-label">NYC Revealed:</div>
+            <div class="stat-value">68%</div>
+          </div>
+          <div class="ring-wrap">
+            <svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="22" fill="none" stroke="rgba(0,245,212,.15)" stroke-width="5"/><circle cx="28" cy="28" r="22" fill="none" stroke="url(#g2)" stroke-width="5" stroke-linecap="round" stroke-dasharray="138.2" stroke-dashoffset="44.2" transform="rotate(-90 28 28)"/><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#00f5d4"/><stop offset="100%" stop-color="#0066ff"/></linearGradient></defs></svg>
+            <div class="ring-text">68%</div>
+          </div>
+        </div>
+        <hr class="divider"/>
+        <div class="stat-label">Uncovered in Last 24h:</div>
+        <div class="stat-value stat-value-lg">15 <span class="stat-unit">SQ KM</span></div>
+        <a class="map-btn" href="#map">MAP VIEW</a>
+      </div>
+
+      <div class="avatar-card reveal">
+        <div class="avatar-img-area">
+          <div class="avatar-3d" aria-hidden="true">🧭</div>
+          <div class="badge-star" aria-hidden="true">★</div>
+        </div>
+        <div class="avatar-body">
+          <div class="feat-label">Featured Adventure:</div>
+          <div class="feat-title">THE BRONX QUEST</div>
+          <div class="feat-desc">3D avatar rewards and neighborhood perspective shifts.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="section-inner">
+        <div class="section-tag">Core Features</div>
+        <h2 class="section-title reveal">Built for <span>Motion</span></h2>
+
+        <div class="bento">
+          <article class="bento-card bento-large reveal">
+            <div class="bento-icon" aria-hidden="true">🎮</div>
+            <h3 class="bento-title">Gamified Quests</h3>
+            <p class="bento-desc">Unlock layered territory challenges as you walk, run, or cycle through new zones. Complete borough-wide objectives, earn XP, and unlock rare cosmetics tied to real-world coordinates.</p>
+            <div class="bento-mini-stats">
+              <div><div class="mini-stat-val">847</div><div class="mini-stat-lbl">Active Quests</div></div>
+              <div><div class="mini-stat-val">12k</div><div class="mini-stat-lbl">Completions</div></div>
+            </div>
+            <div class="fog-demo">
+              <canvas id="fog-canvas" aria-label="Animated fog of war route demo"></canvas>
+            </div>
+            <div class="bento-badge">LIVE SYSTEM</div>
+          </article>
+
+          <article class="bento-card reveal">
+            <div class="bento-icon" aria-hidden="true">↻</div>
+            <h3 class="bento-title">Real-time Sync</h3>
+            <p class="bento-desc">WebSocket-powered territory reveals pushed instantly. Your fog clears in under 50ms globally via Socket.io with Redis caching.</p>
+            <div class="bento-badge">~47ms latency</div>
+          </article>
+
+          <article class="bento-card reveal">
+            <div class="bento-icon" aria-hidden="true">◎</div>
+            <h3 class="bento-title">Social Feeds</h3>
+            <p class="bento-desc">Spot what explorers near you are uncovering, react to discoveries, and post photos from the field.</p>
+            <div class="bento-badge">1.4k online now</div>
+          </article>
+
+          <article class="bento-card reveal">
+            <div class="bento-icon" aria-hidden="true">▦</div>
+            <h3 class="bento-title">Spatial Intelligence</h3>
+            <p class="bento-desc">PostgreSQL + PostGIS ST_Buffer and ST_Union track your precise exploration polygon at sub-meter accuracy.</p>
+            <div class="bento-badge">PostGIS Powered</div>
+          </article>
+
+          <article class="bento-card reveal">
+            <div class="bento-icon" aria-hidden="true">◈</div>
+            <h3 class="bento-title">Anti-Cheat Engine</h3>
+            <p class="bento-desc">JWT auth and rate-limited GPS pings prevent teleportation exploits. Velocity checks flag suspicious movements.</p>
+            <div class="bento-badge">Zero-trust GPS</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-band" aria-label="Explora statistics">
+      <div class="stats-grid">
+        <div class="reveal"><div class="stat-big-val" data-target="2.4">0</div><div class="stat-big-lbl">Million Explorers</div></div>
+        <div class="reveal"><div class="stat-big-val" data-target="847">0</div><div class="stat-big-lbl">Cities Mapped</div></div>
+        <div class="reveal"><div class="stat-big-val" data-target="94.7">0</div><div class="stat-big-lbl">Million SQ KM Revealed</div></div>
+        <div class="reveal"><div class="stat-big-val" data-target="12">0</div><div class="stat-big-lbl">Ms Avg Reveal Speed</div></div>
+      </div>
+    </section>
+
+    <section class="map-section" id="map">
+      <div class="section-inner">
+        <div class="section-tag">Live Exploration Map</div>
+        <h2 class="section-title reveal">See the <span>World Unveil</span></h2>
+        <div class="map-shell reveal">
+          <div id="main-map">
+            <canvas id="city-canvas" aria-label="Animated city fog of war map"></canvas>
+            <div class="map-overlay"></div>
+            <div class="map-hud">
+              <div class="hud-pill">GPS ACTIVE - 3 explorers nearby</div>
+              <div class="hud-pill">Manhattan, New York - 68% revealed</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lb-section" id="leaderboard">
+      <div class="section-inner">
+        <div class="live-badge reveal"><span class="live-dot"></span>LIVE LEADERBOARD</div>
+        <h2 class="section-title reveal">Global <span>Explorers</span></h2>
+        <div class="table-wrap reveal">
+          <table class="lb-table">
+            <thead>
+              <tr>
+                <th>#</th><th>Explorer</th><th>City</th><th>Area Revealed</th><th>Progress</th><th>XP</th>
+              </tr>
+            </thead>
+            <tbody id="lb-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="tech-section" id="stack">
+      <div class="section-inner">
+        <div class="section-tag">Architecture</div>
+        <h2 class="section-title reveal">Built for <span>Scale</span></h2>
+        <div class="tech-grid">
+          <article class="tech-card reveal">
+            <div class="tech-label">Frontend</div>
+            <h3 class="tech-name">Immersive HUD</h3>
+            <p class="bento-desc">React + Tailwind, Mapbox GL JS fog-of-war, Framer Motion glassmorphism, GSAP ScrollTrigger, Three.js mesh-gradient.</p>
+            <div class="tech-stack-pills">
+              <span class="tech-pill">React</span><span class="tech-pill">Mapbox GL</span><span class="tech-pill">Three.js</span><span class="tech-pill">GSAP</span><span class="tech-pill">Framer</span>
+            </div>
+          </article>
+          <article class="tech-card reveal">
+            <div class="tech-label">Backend</div>
+            <h3 class="tech-name">Spatial Intelligence</h3>
+            <p class="bento-desc">Node.js TypeScript + FastAPI. PostGIS ST_Buffer/ST_Union for revealed polygon management. Socket.io WebSockets.</p>
+            <div class="tech-stack-pills">
+              <span class="tech-pill">Node.js TS</span><span class="tech-pill">FastAPI</span><span class="tech-pill">PostgreSQL</span><span class="tech-pill">PostGIS</span><span class="tech-pill">Socket.io</span>
+            </div>
+          </article>
+          <article class="tech-card reveal">
+            <div class="tech-label">Infrastructure</div>
+            <h3 class="tech-name">Cloud Native</h3>
+            <p class="bento-desc">Redis for hot GPS coordinate caching. AWS Lambda / Cloud Run for bursty traffic. JWT + rate-limiting anti-cheat layer.</p>
+            <div class="tech-stack-pills">
+              <span class="tech-pill">Redis</span><span class="tech-pill">AWS Lambda</span><span class="tech-pill">Cloud Run</span><span class="tech-pill">JWT</span><span class="tech-pill">Docker</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section" id="download">
+      <div class="cta-glow"></div>
+      <div class="live-badge reveal"><span class="live-dot"></span>BETA ACCESS OPEN</div>
+      <h2 class="cta-title reveal">Start <span>Exploring</span><br>Your World</h2>
+      <p class="cta-sub reveal">Every step uncovers something new. Join 2.4 million explorers mapping Earth, one footstep at a time.</p>
+      <div class="cta-btns reveal">
+        <a class="btn-primary" href="#hero">Download App</a>
+        <a class="btn-ghost" href="#map">View Map Demo</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="footer-logo" href="#hero">EXPLORA</a>
+    <div class="footer-links">
+      <a href="#">Privacy</a><a href="#">Terms</a><a href="#">API Docs</a><a href="#">Blog</a><a href="#">Contact</a>
+    </div>
+    <div class="footer-copy">© 2026 Explora Inc.</div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
